@@ -36,6 +36,7 @@ th,td{border:1px solid #888;padding:4px 6px;text-align:center}th{background:var(
 .cover .lg{display:flex;justify-content:space-between;font-weight:700}.cover h1{margin:140px 0 40px}.cover p{font-size:1.1rem}
 .pg{page-break-before:always}
 .ms{border:1px solid #bbb;border-radius:6px;padding:6px;background:#fff}.ms summary{cursor:pointer}.ck{display:flex!important;gap:6px;font-weight:400;padding:4px 0}.ck input{width:auto}
+.dms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.dm{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#6b7f6e;color:#fff;aspect-ratio:1.3/1;display:flex;align-items:center;justify-content:center;text-align:center}.dm.b{background:#1e5e2f;cursor:pointer}.dm span{font-size:1.4rem;display:block}.dm small{display:block;font-size:.75rem}.dm b{font-size:1.1rem}.sg{padding:8px;border:1px solid #ccc;background:#fff;cursor:pointer}.sg:hover{background:#e8f5e9}
 @media print{.bar,.band,.drawer,.noprint{display:none!important}main{padding:0;max-width:none}@page{size:A4;margin:10mm}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body><div id="app"></div>
 <script>
@@ -50,7 +51,7 @@ const LS={
 "Bucco-dentaires":S("Autres affections dentaires|Bruxisme/usure dentaire|Burkit|Candidoses buccales|Carie|Cellulite|Gingivite|Halitose|Infection apicale|Malocclusion|Noma|Nombre de D|Parodontolyses|Plaque dentaire|Poches parodontales|Tartre|Traumatisme bucco-dentaire|Trouble de l'ATM|Trouble du frein lingual"),
 "Oculaires":S("Autres infections occulaires|Blépharite|Cataractes|Cécité|Conjonctivite allergique|Conjonctivite infectieuse|orgelet|Trachome"),
 "Maladies non transmissibles":S("Accident Vasculaire cérébral (AVC)|Accidenté de la voie publique|Allergie|Anémie grave|Anémie modérée|Appendicite|Asthme|Autres maladies non infectieuses|Autres traumatismes|Brûlure|Diabète Gestationnel|Drépanocytose|Fibrome utérin|GEU|Goitre|Hernie|HTA avec antécédent de HTA connu chez les adultes, y compris femme enceinte|HTA avec antécédent de HTA connu chez les femmes enceintes (adultes)|HTA sans antécédent de HTA connu chez les adultes, y compris femme enceinte|HTA sans antécédent de HTA connu chez les femmes enceintes (adultes)|Hyperglycémie sans antécédents de diabète connu|Insuffisance rénale aiguë|Lombalgie|Maladie indéterminée|Morsure de chien|Morsure de serpent|Occlusion intestinale|Péritonite|Retard psychomoteur|Tentative de suicide|Troubles psychiatriques|Avortement spontané|Avortement provoqué")};
-const CATS=Object.keys(LS),OUI=["Oui","Non"],FONC=S("Directeur Départemental|Informaticien|Superviseur|Infirmier|Sage-femme|Médecin|Biologiste|Agent CMU");
+const CATS=Object.keys(LS),OUI=["Oui","Non"],FONC=S("Directeur Départemental|Informaticien|Superviseur|Infirmier|Sage-femme|Médecin|Biologiste|Agent CMU|Gestionnaire de pharmacie|Responsable déverrouillage");
 const trCur=c=>{const m=/^(\d+)([am])$/i.exec((c||'').trim());if(!m)return'Invalide';if(m[2].toLowerCase()=='m')return B7[0];const n=+m[1];return n<=4?B7[0]:n<=9?B7[1]:n<=14?B7[2]:n<=19?B7[3]:n<=24?B7[4]:n<=49?B7[5]:B7[6]};
 const trPf=c=>{const m=/^(\d+)a$/i.exec((c||'').trim());if(!m)return'Invalide';const n=+m[1];return n<=14?BP[0]:n<=19?BP[1]:n<=24?BP[2]:BP[3]};
 const trAcc=c=>{const m=/^(\d+)a$/i.exec((c||'').trim());if(!m)return'Invalide';const n=+m[1];return n<=14?BA[0]:n<=19?BA[1]:n<=24?BA[2]:n<=49?BA[3]:BA[4]};
@@ -75,7 +76,7 @@ vita:{t:"💊 Vitamine A",tr:trVit,f:[{k:'date',l:'Date',t:'date'},{k:'age',l:"C
 mil:{t:"🛡️ MILDA",tr:trMil,f:[{k:'date',l:'Date',t:'date'},{k:'age',l:"Code d’âge (5m)",t:'age'},{k:'serv',l:'Service',o:["Maternité","Dispensaire","Vaccination"]},{k:'qd',l:'Quantité distribuée',t:'num'},{k:'qp',l:'Quantité perdue',t:'num'}]},
 vih:{t:"🎗️ VIH",tr:trCur,f:[{k:'date',l:'Date',t:'date'},{k:'age',l:"Code d’âge (5a ou 5m)",t:'age'},{k:'sexe',l:'Sexe',o:["Masculin","Féminin"]},{k:'conseil',l:'Client conseillé',o:OUI},{k:'depiste',l:'Dépisté',o:["Positif","Négatif","Non réalisé"]},{k:'wondfo',l:'Wondfo',o:["Positif","Négatif","Invalide"]},{k:'statpak',l:'Stat-Pak',o:["Positif","Négatif","Invalide"]},{k:'unigold',l:'Unigold',o:["Positif","Négatif","Invalide"]},{k:'retest',l:'Retesting',o:OUI},{k:'ist',l:'IST',o:OUI},{k:'typec',l:'Type de client',o:["TS","UD","HSH"]}]},
 malnut:{t:"🍎 Nutrition",tr:trNut,f:[{k:'date',l:'Date',t:'date'},{k:'age',l:"Code d’âge (5a ou 5m)",t:'age'},{k:'sexe',l:'Sexe',o:["Masculin","Féminin"]},{k:'etat',m:1,l:'État nutritionnel',o:S("Malnutris aigue sévère sans complication|Malnutris aigue sévère avec complication|Malnutris aigue modérés|Surpoids|Obésité|Retard de croissance")},{k:'pec',l:'Prise en charge',o:S("Malnutri pris en charge|Malnutri aigue sévère sans complication déclaré guéri|Malnutri aigue modéré déclaré guéri|Abandon traitement|Décès")}]}};
-const TILES=[["curatif","🩺","Soin curatif"],["cpn","🤰","CPN"],["pf","👫","PF"],["acc","🍼","Accouchement"],["cpon","💊","CPoN"],["milda","🛡️","MILDA et Vitamine A"],["malnut","🍎","Malnutrition"],["vih","🎗️","VIH"],["ccc","💬","CCC"],["cancer","📋","Cancer de l’utérus"],["labo","🧪","Laboratoire"],["fin","👛","Gestion des finances"],["cmu","💳","CMU"]];
+const TILES=[["curatif","🩺","Soin curatif"],["cpn","🤰","CPN"],["pf","👫","PF"],["acc","🍼","Accouchement"],["cpon","💊","CPoN"],["milda","🛡️","MILDA et Vitamine A"],["malnut","🍎","Malnutrition"],["vih","🎗️","VIH"],["ccc","💬","CCC"],["cancer","📋","Cancer de l’utérus"],["labo","🧪","Laboratoire"],["fin","👛","Gestion des finances"],["cmu","💳","CMU"],["ph","💊","Pharmacie"]];
 /* ====== CONFIG SUPABASE (à renseigner) ====== */
 const SBU='https://wboeavebpehsdqgmmypa.supabase.co',SBK='sb_publishable_FbXTAplPvxgQSI1cQYMroQ_7D7530_V';
 const sb=(window.supabase&&!SBU.includes('VOTRE'))?supabase.createClient(SBU,SBK):null;
@@ -109,9 +110,9 @@ async function sync(man){const say=m=>{if(man)alert(m)};
   if(dirty.length){const{error}=await sb.from('records').upsert(dirty.map(fromRec));if(error)throw error;dirty.forEach((r,i)=>{if(r.dirty===sent[i])delete r.dirty})}
   const[c,p]=await Promise.all([pullAll('centres'),pullAll('profiles')]);
   DB.centres=c;DB.users=p.map(toUser);
-  const rows=await pullAll('records',DB.last),idx=new Map(DB.records.map(r=>[r.id,r]));
+  const rows=await pullAll('records',ME.role=='super'&&!DB.all?null:DB.last),idx=new Map(DB.records.map(r=>[r.id,r]));
   for(const row of rows){const l=idx.get(row.id);if(l&&l.dirty)continue;const n=toRec(row);if(l)Object.assign(l,n);else DB.records.push(n);if(!DB.last||row.updated_at>DB.last)DB.last=row.updated_at}
-  ME=DB.users.find(u=>u.id==ME.id)||ME;save();stat();if(['home'].indexOf(view)<0&&MODS[view])mod(view);else if((view=='cmu'||view=='home'&&isCmu())&&['dash','reg'].includes(cmuP))cmu(cmuP)
+  ME=DB.users.find(u=>u.id==ME.id)||ME;if(ME.role=='super')DB.all=1;save();stat();if(['home'].indexOf(view)<0&&MODS[view])mod(view);else if((view=='cmu'||view=='home'&&isCmu())&&['dash','reg'].includes(cmuP))cmu(cmuP)
  
  ;say("Synchronisation terminée ✔")}catch(e){console.error(e);stat('⚠ Erreur de synchronisation');say("Erreur de synchronisation. Vérifiez votre connexion et réessayez.")}finally{syncing=false}}
 function login(){ME=null;$('#app').innerHTML=`<div class="bar"><div></div><div class="t">SYSTEME DE GESTION DE DONNEES SANITAIRES</div><div></div></div>
@@ -156,23 +157,23 @@ function shell(){$('#app').innerHTML=`<div class="bar"><div><button class="ham" 
 <div class="band"><span class="pill" id="st"></span><button class="btn sm" onclick="sync(true)">Synchroniser</button></div>
 <div class="drawer" id="drw">${[['rep6','Rapport SIG'],['rep3','Bilan trimestriel'],['rep6','Bilan semestriel'],['rep12','Bilan annuel']].map(([v,t],i)=>`<a onclick="go('${v}')">${t}</a>`).join('')}
 ${ME.role=='super'?`<a onclick="go('centres')">Gestion centres</a><a onclick="go('users')">Gestion utilisateurs</a>`:''}
-<a onclick="go('home')">Tableau de bord</a><a onclick="logout()">Déconnexion</a></div><div id="back" class="noprint" style="padding:8px 14px 0;display:none"><button class="btn" onclick="back()">← Retour</button></div><main id="main"></main>`;if(isCmu())drw.innerHTML=[['dash','Tableau de bord'],['form','Enregistrer'],['reg','Voir le registre'],['rap','Rapport']].map(([k,t])=>`<a onclick="${k=='dash'?"go('home')":`cmuGo('${k}')`}">${t}</a>`).join('')+'<a onclick="logout()">Déconnexion</a>';else drw.insertAdjacentHTML('afterbegin','<a onclick="cmuGo(\'dash\')">💳 CMU</a>');stat();go(view)}
+<a onclick="go('home')">Tableau de bord</a><a onclick="logout()">Déconnexion</a></div>${ME.role=='super'?`<div class="noprint" style="padding:6px 14px">Centre affiché : <select onchange="setVC(this.value)">${DB.centres.map(c=>`<option value="${c.id}" ${c.id==VC()?'selected':''}>${E(c.nom)}</option>`).join('')}</select></div>`:''}<div id="back" class="noprint" style="padding:8px 14px 0;display:none"><button class="btn" onclick="back()">← Retour</button></div><main id="main"></main>`;if(isCmu())drw.innerHTML=[['dash','Tableau de bord'],['form','Enregistrer'],['reg','Voir le registre'],['rap','Rapport']].map(([k,t])=>`<a onclick="${k=='dash'?"go('home')":`cmuGo('${k}')`}">${t}</a>`).join('')+'<a onclick="logout()">Déconnexion</a>';else if(isPh())drw.innerHTML='<a onclick="go(\'home\')">Pharmacie</a><a onclick="logout()">Déconnexion</a>';else drw.insertAdjacentHTML('afterbegin','<a onclick="phGo(\'dash\')">💊 Pharmacie</a>'+'<a onclick="cmuGo(\'dash\')">💳 CMU</a>');stat();go(view)}
 function stat(t){const s=$('#st');if(!s)return;const o=navigator.onLine&&!!sb,n=DB.records.filter(r=>r.dirty).length;
  s.className='pill '+(o?'on':'off');s.textContent=t||(o?(n?`⚫ Online – ${n} à synchroniser`:'⚫ Online – Synchronisé'):`⚫ Offline – ${n} en attente`)}
 function logout(){sessionStorage.removeItem('disk_me');ME=null;view='home';login()}
-function back(){if(editing&&view=='cmu'){editing=null;cmu('reg')}else if(editing&&MODS[view]){editing=null;mod(view)}else if(!editing&&(view=='vita'||view=='mil'))go('milda');else go('home')}
-function go(v,np){if(!ME)return;if(isCmu()&&v!='home'&&v!='cmu')v='home';view=v;if(!$('#main'))return shell();drw.classList.remove('open');editing=null;
+function back(){if(view=='ph')return phBack();if(editing&&view=='cmu'){editing=null;cmu('reg')}else if(editing&&MODS[view]){editing=null;mod(view)}else if(!editing&&(view=='vita'||view=='mil'))go('milda');else go('home')}
+function go(v,np){if(!ME)return;if(isCmu()&&v!='home'&&v!='cmu')v='home';if(isPh()&&v!='home'&&v!='ph')v='home';view=v;if(!$('#main'))return shell();drw.classList.remove('open');editing=null;
  $('#back').style.display=v=='home'?'none':'block';if(!np&&v!='home')history.pushState({v},'');window.scrollTo(0,0);
  const m=$('#main');
- if(v=='home'&&isCmu())cmu('dash');else if(v=='cmu')cmu(cmuP);else if(v=='home')m.innerHTML=`<div class="grid">${TILES.map(t=>`<button class="tile" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div>`;
+ if(v=='home'&&isCmu())cmu('dash');else if(v=='home'&&isPh())ph('dash');else if(v=='ph')ph(phP);else if(v=='cmu')cmu(cmuP);else if(v=='home')m.innerHTML=`<div class="grid">${TILES.map(t=>`<button class="tile" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div>`;
  else if(v=='milda')m.innerHTML=`<h2>MILDA et Vitamine A</h2><div class="grid"><button class="tile" onclick="go('vita')"><span>💊</span>Vitamine A</button><button class="tile" onclick="go('mil')"><span>🛡️</span>MILDA</button></div>`;else if(MODS[v])mod(v);
  else if(v.startsWith('rep'))report(+v.slice(3));
  else if(v=='centres')centres();else if(v=='users')users();
  else m.innerHTML=`<h2>${E((TILES.find(t=>t[0]==v)||[0,0,v])[2])}</h2><p>Module bientôt disponible !.</p>`}
 const opt=(a,s)=>`<option value="">Sélectionner</option>`+a.map(x=>`<option ${x==s?'selected':''}>${E(x)}</option>`).join('');
 const today=()=>new Date().toISOString().slice(0,10),yr=()=>new Date().getFullYear();
-const mine=m=>DB.records.filter(r=>r.mod==m&&!r.deleted&&r.centre==ME.centre);
-const locked=r=>Date.now()-r.ts>864e5&&!r.unl;
+const VC=()=>ME.role=='super'&&DB.vc&&DB.centres.some(c=>c.id==DB.vc)?DB.vc:ME.centre,canUnlock=()=>!!ME&&(ME.role=='super'||ME.fonction=='Responsable déverrouillage'),mine=m=>DB.records.filter(r=>r.mod==m&&!r.deleted&&r.centre==VC());
+const locked=r=>Date.now()-r.ts>864e5&&!r.unl,canEdit=r=>(!locked(r)&&r.uid==ME.id)||(canUnlock()&&!r.uid),rr=()=>cur=='cmu'?cmu('reg'):cur=='ph'?ph(phP):mod(cur);
 const cv=x=>E(Array.isArray(x)?x.join(' ; '):x||'');
 function msUp(id){const d=$('#'+id),k=d.querySelectorAll('input:checked').length;d.querySelector('summary').textContent=k?k+' choix sélectionné(s)':'Sélectionner'}
 function fld(f,v){const id='f_'+f.k,x=v[f.k]||'';
@@ -189,18 +190,18 @@ function mod(m){const M=MODS[m],v=editing?DB.records.find(r=>r.id==editing).d:{}
 <button class="btn gr" onclick="saveRec()">${editing?'Mettre à jour':'Enregistrer'}</button><div id="le" style="color:#c93a2a"></div>
 <div class="wrap"><table><tr><th>Date</th>${M.tr?'<th>Tranche d’âge</th>':''}${cols.map(f=>`<th>${f.l}</th>`).join('')}${m=='pf'?'<th>Ancienne utilisatrice</th>':''}<th>Actions</th></tr>
 ${rs.map(r=>`<tr><td>${r.d.date}</td>${M.tr?`<td>${r.tr}</td>`:''}${cols.map(f=>`<td>${cv(r.d[f.k])}</td>`).join('')}${m=='pf'?`<td>${r.d.nouv=='Oui'?'Non':r.d.nouv=='Non'?'Oui':''}</td>`:''}
-<td>${!locked(r)&&r.uid==ME.id?`<button class="btn sm gr" onclick="editing='${r.id}';mod('${m}')">✎</button><button class="btn sm rd" onclick="delRec('${r.id}')">🗑</button>`:locked(r)?(ME.role=='super'?`<button class="btn sm" onclick="unlock('${r.id}')">🔓</button>`:'🔒'):''}</td></tr>`).join('')}</table></div>`}
+<td>${canEdit(r)?`<button class="btn sm gr" onclick="editing='${r.id}';mod('${m}')">✎</button><button class="btn sm rd" onclick="delRec('${r.id}')">🗑</button>`:locked(r)?(canUnlock()?`<button class="btn sm" onclick="unlock('${r.id}')">🔓</button>`:'🔒'):''}</td></tr>`).join('')}</table></div>`}
 function saveRec(){const M=MODS[cur],d={};
  M.f.forEach(f=>{d[f.k]=f.m?[...$('#f_'+f.k).querySelectorAll('input:checked')].map(x=>x.value):$('#f_'+f.k).value;if(f.t=='diag')d[f.k+'_c']=$('#f_'+f.k+'_c').value});
  if(!d.date)return $('#le').textContent="La date est obligatoire.";
  if(d.age!==undefined&&!/^\d+[am]$/i.test(d.age))return $('#le').textContent="Code d’âge invalide (ex : 5a ou 5m).";
  const tr=M.tr?M.tr(d.age):'';
  if(editing){const r=DB.records.find(r=>r.id==editing);r.d=d;r.tr=tr;r.dirty=Date.now()}
- else DB.records.push({id:nid(),mod:cur,centre:ME.centre,uid:ME.id,ts:Date.now(),d,tr,dirty:Date.now()});
+ else DB.records.push({id:nid(),mod:cur,centre:VC(),uid:ME.id,ts:Date.now(),d,tr,dirty:Date.now()});
  save();editing=null;mod(cur);stat()}
-function delRec(id){if(confirm("Supprimer cette ligne ?")){const r=DB.records.find(r=>r.id==id);r.deleted=true;r.dirty=Date.now();save();cur=='cmu'?cmu('reg'):mod(cur);stat()}}
+function delRec(id){if(confirm("Supprimer cette ligne ?")){const r=DB.records.find(r=>r.id==id);r.deleted=true;r.dirty=Date.now();save();rr();stat()}}
 function unlock(id){const m=prompt("Motif du déverrouillage (obligatoire) :");if(!m||!m.trim())return;
- const r=DB.records.find(r=>r.id==id);r.unl=true;r.log=[...(r.log||[]),{by:ME.username,at:new Date().toISOString(),motif:m}];r.dirty=Date.now();save();cur=='cmu'?cmu('reg'):mod(cur);stat()}
+ const r=DB.records.find(r=>r.id==id);r.unl=true;r.log=[...(r.log||[]),{by:ME.username,at:new Date().toISOString(),motif:m}];r.dirty=Date.now();save();rr();stat()}
 /* Centres */
 function centres(){const c=editing?DB.centres.find(x=>x.id==editing):{};
  $('#main').innerHTML=`<h2>Gestion des centres</h2><div class="f">${[['nom','Nom de l’établissement'],['code','Code de l’établissement'],['pop','Population'],['region','Région sanitaire'],['district','District sanitaire']].map(([k,l])=>`<div><label>${l}</label><input id="c_${k}" value="${E(c[k]||'')}"></div>`).join('')}</div>
@@ -232,6 +233,85 @@ async function setActive(id,on){if(!sb||!navigator.onLine)return alert(NEED);
  if(!confirm(on?"Réactiver ce compte ?":"Désactiver ce compte ? L’utilisateur ne pourra plus se connecter, mais ses données seront conservées."))return;
  const{error}=await sb.rpc('sgds_set_active',{p_user:id,p_actif:on});if(error)return alert(error.message);await pullRef();users()}
 async function delUser(id){if(!sb||!navigator.onLine)return alert(NEED);if(confirm("Supprimer DÉFINITIVEMENT ce compte ? Cette action est irréversible. Pour une suspension temporaire, utilisez « Désactiver ».")){const{error}=await sb.rpc('cisk_delete_user',{p_user:id});if(error)return alert(error.message);await pullRef();users()}}
+/* ====== MODULE PHARMACIE ====== */
+let phP='dash',phK='',phLot='',phSel='',phF='j',PHC=[],PHO=[];
+const isPh=()=>!!ME&&ME.fonction=='Gestionnaire de pharmacie';
+const PRES=S("Inj|Cp|Gel|Sirop|Suppo|Goutte"),COND=S("plaquette|boite|flacon|ampoule"),pnm=d=>[d.nom,d.dosage,d.pres].filter(x=>x).join(' '),
+ nf=x=>(+x||0).toLocaleString('fr-FR'),ex=d=>d.per<=today(),sm=(a,f)=>a.reduce((x,y)=>x+f(y),0),uq=a=>[...new Set(a)].filter(x=>x!==''&&x!==undefined),
+ NUM=`inputmode="numeric" oninput="this.value=this.value.replace(/\\D/g,'')"`,dec=s=>decodeURIComponent(s),lotBtn=(l,fn)=>`<button class="btn" onclick="${fn}(dec('${encodeURIComponent(l)}'))">${E(l)}</button>`;
+function phGo(p,k,l){phP=p;if(k!==undefined)phK=k;if(l!==undefined)phLot=l;go('ph')}
+function phBack(){if(phP=='list')ph('lots');else if(phP=='in2')ph('in1');else if(phP!='dash')ph('dash');else go('home')}
+function phCalc(){
+ const EN=mine('pin').map(r=>({id:r.id,r,...r.d,qte:+r.d.qte,pu:+r.d.pu,rem:+r.d.qte})),O=mine('pout').map(r=>({r,...r.d,qte:+r.d.qte,pu:+r.d.pu})),by=Object.fromEntries(EN.map(e=>[e.id,e])),V={};
+ O.forEach(o=>{const e=by[o.ein];if(e)e.rem-=o.qte});
+ mine('curatif').filter(r=>['Positif','Négatif','Invalide'].includes(r.d.tdr)).sort((a,b)=>String(a.d.date).localeCompare(String(b.d.date))).forEach(r=>{
+  const e=EN.filter(x=>/tdr/i.test(x.nom)&&x.rem>0&&!ex(x)).sort((a,b)=>a.per.localeCompare(b.per))[0];if(!e)return;e.rem--;
+  const k=r.d.date+'|'+e.id;V[k]=V[k]||{date:r.d.date,nom:e.nom,dosage:e.dosage,pres:e.pres,qte:0,type:'Sorti',lot:e.lot,per:e.per,pu:e.pu,ein:e.id,virt:1};V[k].qte++});
+ return{E:EN,O:[...O,...Object.values(V)]}}
+const phCat=()=>{const M={};mine('pin').forEach(r=>{M[pnm(r.d)]=r.d});return Object.values(M)};
+const dm=(i,l,v,on)=>`<div class="dm${on?' b':''}" ${on?`onclick="${on}"`:''}><div><span>${i}</span><small>${l}</small><b>${v}</b></div></div>`;
+const act=r=>r&&canEdit(r)?`<button class="btn sm rd" onclick="phDel('${r.id}')">🗑</button>`:r&&locked(r)?(canUnlock()?`<button class="btn sm" onclick="unlock('${r.id}')">🔓</button>`:'🔒'):'';
+const sug=(id,L,fn)=>$('#'+id).innerHTML=L.slice(0,8).map(([t,i])=>`<div class="sg" onclick="${fn}(${i})">${E(t)}</div>`).join('');
+function phSugIn(q){PHC=phCat();const t=q.trim().toLowerCase();sug('pi_sug',t?PHC.map((c,i)=>[pnm(c),i]).filter(x=>x[0].toLowerCase().includes(t)):[],'phFillIn')}
+function phFillIn(i){const c=PHC[i];$('#pi_nom').value=c.nom;$('#pi_code').value=c.code;$('#pi_dos').value=c.dosage;$('#pi_pres').value=c.pres;$('#pi_cond').value=c.cond;$('#pi_sug').innerHTML=''}
+function phSugOut(q){const{E:EN}=phCalc(),M={};EN.filter(e=>e.rem>0&&!ex(e)).forEach(e=>M[pnm(e)]=(M[pnm(e)]||0)+e.rem);PHO=Object.entries(M);const t=q.trim().toLowerCase();
+ sug('po_sug',t?PHO.map(([n,q2],i)=>[n+' — dispo : '+q2,i]).filter(x=>x[0].toLowerCase().includes(t)):[],'phPickOut')}
+function phPickOut(i){phSel=PHO[i][0];$('#po_q').value=phSel;$('#po_sug').innerHTML=''}
+function phSugF(q){PHC=phCat();const t=q.trim().toLowerCase();sug('pf_sug',t?PHC.map((c,i)=>[pnm(c),i]).filter(x=>x[0].toLowerCase().includes(t)):[],'phPickF')}
+function phPickF(i){phSel=pnm(PHC[i]);$('#pf_q').value=phSel;$('#pf_sug').innerHTML=''}
+function phNewLot(){const l=$('#pl_lot').value.trim(),err=m=>$('#le').textContent=m;if(!l)return err("Le N° de lot est obligatoire.");
+ if(mine('plot').some(r=>r.d.lot.toLowerCase()==l.toLowerCase()))return err("Ce N° de lot existe déjà : choisissez-le dans la liste.");
+ DB.records.push({id:nid(),mod:'plot',centre:VC(),uid:ME.id,ts:Date.now(),d:{lot:l,date:today()},tr:'',dirty:Date.now()});save();stat();ph('in1')}
+function phSaveIn(){const g=i=>$('#'+i).value.trim(),d={date:g('pi_date'),lot:phLot,nom:g('pi_nom'),code:g('pi_code'),dosage:g('pi_dos'),pres:g('pi_pres'),cond:g('pi_cond'),per:g('pi_per'),qte:g('pi_qte'),pu:g('pi_pu')},err=m=>$('#le').textContent=m;
+ if(Object.values(d).some(x=>x===''))return err("Tous les champs sont obligatoires.");
+ if(d.date.slice(0,4)!=yr())return err("La date doit être dans l’année "+yr()+".");
+ if(!/^\d+$/.test(d.qte)||!/^\d+$/.test(d.pu)||+d.qte<1)return err("Quantité et prix unitaire : chiffres uniquement (quantité ≥ 1).");
+ d.qte=+d.qte;d.pu=+d.pu;DB.records.push({id:nid(),mod:'pin',centre:VC(),uid:ME.id,ts:Date.now(),d,tr:'',dirty:Date.now()});save();stat();ph('in2')}
+function phSaveOut(){const g=i=>$('#'+i).value.trim(),err=m=>$('#le').textContent=m,date=g('po_date'),q=g('po_qte'),type=g('po_type');
+ if(!date||!phSel||!q||!type)return err("Tous les champs sont obligatoires (choisissez le produit dans la liste).");
+ if(date.slice(0,4)!=yr())return err("La date doit être dans l’année "+yr()+".");
+ if(!/^\d+$/.test(q)||+q<1)return err("Quantité : chiffres uniquement.");
+ const{E:EN}=phCalc(),cand=EN.filter(e=>pnm(e)==phSel&&e.rem>0&&!ex(e)).sort((a,b)=>a.per.localeCompare(b.per)||a.date.localeCompare(b.date)),tot=sm(cand,e=>e.rem);
+ if(+q>tot)return err("Stock insuffisant : "+tot+" disponible(s) (produits périmés exclus).");
+ let need=+q;const out=[];for(const e of cand){if(need<=0)break;const t=Math.min(need,e.rem);out.push({date,ein:e.id,lot:e.lot,per:e.per,nom:e.nom,dosage:e.dosage,pres:e.pres,qte:t,pu:e.pu,type});need-=t}
+ out.forEach(d=>DB.records.push({id:nid(),mod:'pout',centre:VC(),uid:ME.id,ts:Date.now(),d,tr:'',dirty:Date.now()}));phSel='';save();stat();ph('out')}
+function phDel(id){const r=DB.records.find(x=>x.id==id);if(r.mod=='pin'&&mine('pout').some(o=>o.d.ein==id))return alert("Impossible : des sorties existent pour cette entrée.");
+ if(confirm("Supprimer cette ligne ?")){r.deleted=true;r.dirty=Date.now();save();stat();ph(phP)}}
+function ph(p){phP=p;cur='ph';const m=$('#main'),{E:EN,O}=phCalc(),av=EN.filter(e=>e.rem>0),rows=k=>k=='dispo'?av:k=='rupt'?av.filter(e=>e.rem<=5):O,
+ ok='<b style="color:#1e8e3e">✔</b>',ko='<b style="color:#c0392b">✖</b>',yy=`min="${yr()}-01-01" max="${yr()}-12-31" value="${today()}"`,er='<div id="le" style="color:#c93a2a"></div>';
+ if(p=='dash')m.innerHTML=`<h2 class="noprint">🏥 Pharmacie – Accueil</h2><div class="dms">${dm('💰','Valeur de stock',nf(sm(av,e=>e.rem*e.pu))+' FCFA')}${dm('📦','Disponible',av.length,"phGo('lots','dispo')")}${dm('⚠️','Rupture',av.filter(e=>e.rem<=5).length,"phGo('lots','rupt')")}${dm('🔄','Mouvement',nf(sm(O,o=>o.qte)),"phGo('lots','mvt')")}</div><div class="dms">${dm('⬇️','Entrée','',"phGo('in1')")}${dm('⬆️','Sortie','',"phGo('out')")}${dm('🧾','Facture','',"phGo('fact')")}${dm('📋','Fiche de stock','',"phGo('fiche')")}</div>`;
+ else if(p=='lots'){const L=uq(rows(phK).map(x=>x.lot)).sort();m.innerHTML=`<h2>${{dispo:'Disponible',rupt:'Rupture',mvt:'Mouvement'}[phK]} – choisissez un N° de lot</h2>${L.length?L.map(l=>lotBtn(l,'phPickLot')).join(''):'<p>Aucun N° de lot.</p>'}`}
+ else if(p=='list'){const L=rows(phK).filter(x=>x.lot==phLot).sort((a,b)=>b.date.localeCompare(a.date));
+  m.innerHTML=`<h2>${{dispo:'Disponible',rupt:'Rupture',mvt:'Mouvement'}[phK]}</h2><h3>N° de lot : ${E(phLot)}</h3><div class="wrap"><table>${phK=='mvt'?`<tr><th>Date</th><th>Produit</th><th>Quantité</th><th>Sorti</th><th>Perte</th><th>Cassé</th><th>Prix unitaire</th><th>Montant</th></tr>${L.map(o=>`<tr><td>${fd(o.date)}</td><td>${E(pnm(o))}</td><td>${o.qte}</td><td>${o.type=='Sorti'?o.qte:''}</td><td>${o.type=='Perte'?o.qte:''}</td><td>${o.type=='Cassé'?o.qte:''}</td><td>${nf(o.pu)}</td><td>${nf(o.qte*o.pu)}</td></tr>`).join('')}`:`<tr><th>Date</th><th>Produit</th><th>Date de péremption</th><th>Périmé</th><th>Quantité</th><th>Prix unitaire</th><th>Montant</th></tr>${L.map(e=>`<tr><td>${fd(e.date)}</td><td>${E(pnm(e))}</td><td>${fd(e.per)}</td><td>${ex(e)?ko:ok}</td><td>${e.rem}</td><td>${nf(e.pu)}</td><td>${nf(e.rem*e.pu)}</td></tr>`).join('')}`}</table></div>`}
+ else if(p=='in1'){const L=mine('plot').map(r=>r.d.lot).sort();m.innerHTML=`<h2>Entrée – N° de lot</h2><div class="f"><div><label>Créer un nouveau N° de lot</label><input id="pl_lot"></div></div><button class="btn gr" onclick="phNewLot()">Créer le N° de lot</button>${er}<h3>N° de lot existants</h3>${L.length?L.map(l=>lotBtn(l,'phPickIn')).join(''):'<p>Aucun N° de lot pour le moment.</p>'}`}
+ else if(p=='in2'){const rs=mine('pin').filter(r=>r.d.lot==phLot).sort((a,b)=>b.ts-a.ts),sel=(id,L)=>`<select id="${id}"><option value="">Sélectionner</option>${L.map(x=>`<option>${x}</option>`).join('')}</select>`;
+  m.innerHTML=`<h2>Entrée</h2><h3>N° de lot : ${E(phLot)}</h3><div class="f"><div><label>Date</label><input type="date" id="pi_date" ${yy}></div><div><label>Produit</label><input id="pi_nom" autocomplete="off" oninput="phSugIn(this.value)"><div id="pi_sug"></div></div><div><label>Code du produit</label><input id="pi_code"></div><div><label>Dosage</label><input id="pi_dos"></div><div><label>Présentation</label>${sel('pi_pres',PRES)}</div><div><label>Conditionnement</label>${sel('pi_cond',COND)}</div><div><label>Date de péremption</label><input type="date" id="pi_per"></div><div><label>Quantité</label><input id="pi_qte" ${NUM}></div><div><label>Prix unitaire</label><input id="pi_pu" ${NUM}></div></div><button class="btn gr" onclick="phSaveIn()">Enregistrer</button>${er}<div class="wrap"><table><tr><th>Date</th><th>Produit</th><th>Date de péremption</th><th>Quantité</th><th>Prix unitaire</th><th>Montant</th><th>Actions</th></tr>${rs.map(r=>`<tr><td>${fd(r.d.date)}</td><td>${E(pnm(r.d))}</td><td>${fd(r.d.per)}</td><td>${r.d.qte}</td><td>${nf(r.d.pu)}</td><td>${nf(r.d.qte*r.d.pu)}</td><td>${act(r)}</td></tr>`).join('')}</table></div>`}
+ else if(p=='out'){const rs=[...O].sort((a,b)=>b.date.localeCompare(a.date));
+  m.innerHTML=`<h2>Sortie</h2><div class="f"><div><label>Date</label><input type="date" id="po_date" ${yy}></div><div><label>Produit (en stock)</label><input id="po_q" autocomplete="off" oninput="phSel='';phSugOut(this.value)"><div id="po_sug"></div></div><div><label>Quantité</label><input id="po_qte" ${NUM}></div><div><label>Type</label><select id="po_type"><option value="">Sélectionner</option><option>Sorti</option><option>Cassé</option><option>Perte</option></select></div></div><button class="btn gr" onclick="phSaveOut()">Enregistrer</button>${er}<div class="wrap"><table><tr><th>Date</th><th>N° lot</th><th>Produit</th><th>Quantité</th><th>Sorti</th><th>Cassé</th><th>Perte</th><th>Prix unitaire</th><th>Montant</th><th>Actions</th></tr>${rs.map(o=>`<tr><td>${fd(o.date)}</td><td>${E(o.lot)}</td><td>${E(pnm(o))}${o.virt?' <small>(TDR auto)</small>':''}</td><td>${o.qte}</td><td>${o.type=='Sorti'?o.qte:''}</td><td>${o.type=='Cassé'?o.qte:''}</td><td>${o.type=='Perte'?o.qte:''}</td><td>${nf(o.pu)}</td><td>${nf(o.qte*o.pu)}</td><td>${act(o.r)}</td></tr>`).join('')}</table></div>`}
+ else if(p=='fact'){const j=phF=='j';m.innerHTML=`<div class="noprint"><h2>Factures</h2><button class="btn ${j?'':'gr'}" onclick="phF='j';ph('fact')">Journalière</button><button class="btn ${j?'gr':''}" onclick="phF='m';ph('fact')">Mensuelle</button><div class="f" style="margin-top:6px"><div><label>${j?'Jour':'Mois'}</label><input type="${j?'date':'month'}" id="pf_d" ${j?yy:`min="${yr()}-01" max="${yr()}-12" value="${today().slice(0,7)}"`}></div></div><button class="btn" onclick="phFact()">Générer</button><button class="btn gr" onclick="print()">Imprimer / PDF</button></div><div id="rapc"></div>`;phFact()}
+ else if(p=='fiche')m.innerHTML=`<div class="noprint"><h2>Fiche de stock</h2><div class="f"><div><label>Mois</label><input type="month" id="pf_m" min="${yr()}-01" max="${yr()}-12" value="${today().slice(0,7)}"></div><div><label>Produit</label><input id="pf_q" autocomplete="off" oninput="phSel='';phSugF(this.value)"><div id="pf_sug"></div></div></div><button class="btn" onclick="phFiche()">Générer</button><button class="btn gr" onclick="print()">Imprimer / PDF</button></div><div id="rapc"></div>`}
+function phPickLot(l){phGo('list',undefined,l)}
+function phPickIn(l){phGo('in2',undefined,l)}
+function phFact(){const{O}=phCalc(),j=phF=='j',v=$('#pf_d').value;if(!v)return $('#rapc').innerHTML='<p>Choisissez la période.</p>';
+ const R=O.filter(o=>o.type=='Sorti'&&(j?o.date==v:o.date.slice(0,7)==v)),C=cen(VC()),G={};let tot=0;
+ R.forEach(o=>{const L=G[o.lot]=G[o.lot]||{},k=pnm(o)+'|'+o.pu,x=L[k]=L[k]||{p:pnm(o),pu:o.pu,q:0};x.q+=o.qte});
+ const body=Object.keys(G).sort().map(l=>`<tr><td colspan="4"><b>N° de lot : ${E(l)}</b></td></tr>`+Object.values(G[l]).map(x=>{tot+=x.q*x.pu;return`<tr><td>${E(x.p)}</td><td>${x.q}</td><td>${nf(x.pu)}</td><td>${nf(x.q*x.pu)}</td></tr>`}).join('')).join('');
+ $('#rapc').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><img src="icon-192.png" alt="" height="70"><div style="text-align:center"><h2 style="margin:0">FACTURE ${j?'JOURNALIÈRE':'MENSUELLE'}</h2><b>${j?fd(v):v.slice(5)+'/'+v.slice(0,4)}</b></div><img src="icon-ci.png" alt="" height="70"></div><p>Établissement : <b>${E(C.nom)}</b> – District : <b>${E(C.district||'')}</b></p><div class="wrap"><table><tr><th>Produit</th><th>Quantité</th><th>Prix unitaire</th><th>Montant</th></tr>${body||'<tr><td colspan="4">Aucun produit sorti sur cette période.</td></tr>'}<tr style="font-weight:700"><td colspan="3">MONTANT TOTAL (FCFA)</td><td>${nf(tot)}</td></tr></table></div>`}
+function phFiche(){const mo=$('#pf_m').value;if(!mo||!phSel)return $('#rapc').innerHTML='<p>Choisissez le mois et le produit dans la liste.</p>';
+ const{E:EN,O}=phCalc(),pe=EN.filter(e=>pnm(e)==phSel),po=O.filter(o=>pnm(o)==phSel);if(!pe.length)return $('#rapc').innerHTML='<p>Produit introuvable.</p>';
+ const[Y,M]=mo.split('-').map(Number),nd=new Date(Y,M,0).getDate(),p2=n=>String(n).padStart(2,'0'),ds=d=>`${Y}-${p2(M)}-${p2(d)}`,pv=new Date(Y,M-1,0),pds=`${pv.getFullYear()}-${p2(pv.getMonth()+1)}-${p2(pv.getDate())}`,
+ st=D=>sm(pe.filter(e=>e.date<=D),e=>e.qte)-sm(po.filter(o=>o.date<=D),o=>o.qte),C=cen(VC()),p0=pe[0],bl=x=>x?x:'',blank=`<tr>${'<td>&nbsp;</td>'.repeat(12)}</tr>`;
+ const day=D=>{const en=pe.filter(e=>e.date==D),ou=po.filter(o=>o.date==D),al=[...en,...ou],tp=t=>sm(ou.filter(o=>o.type==t),o=>o.qte);
+  return`<tr><td>${fd(D)}</td><td>${E([en.length?C.district:'',ou.length?C.nom:''].filter(x=>x).join(' / '))}</td><td>${uq(al.map(x=>nf(x.pu))).join(' / ')}</td><td>${bl(sm(en,e=>e.qte))}</td><td>${bl(tp('Sorti'))}</td><td>${st(D)}</td><td></td><td></td><td>${E(uq(al.map(x=>x.lot)).join(' / '))}</td><td>${uq(al.map(x=>fd(x.per))).join(' / ')}</td><td>${bl(tp('Perte'))}</td><td>${bl(tp('Cassé'))}</td></tr>`};
+ const rep=`<tr><td>${fd(pds)}</td><td>REPORT</td><td></td><td></td><td></td><td>${st(pds)}</td>${'<td></td>'.repeat(6)}</tr>`;
+ const ms=[0,1,2].map(i=>{const d=new Date(Y,M-1-i,1);return d.getFullYear()+'-'+p2(d.getMonth()+1)}),cmm=Math.round(sm(po.filter(o=>o.type=='Sorti'&&ms.includes(o.date.slice(0,7))),o=>o.qte)/3),
+ inv=`<tr><td>${fd(ds(nd))}</td><td>Inventaire</td><td></td><td></td><td></td><td>${st(ds(nd))}</td><td>${cmm}</td><td>${cmm>0?(st(ds(nd))/cmm).toFixed(1):''}</td>${'<td></td>'.repeat(4)}</tr>`;
+ const head=`<tr><th rowspan="2">Date</th><th rowspan="2">Origine / Destinataire</th><th rowspan="2">P.U</th><th colspan="3">Quantité</th><th rowspan="2">CMM</th><th rowspan="2">MSD</th><th rowspan="2">N° lot</th><th rowspan="2">Date de péremption</th><th colspan="2">Observation</th></tr><tr><th>Entrée</th><th>Sortie</th><th>En stock</th><th>Perte</th><th>Remarque, cassé, périmé, correctif d’inventaire</th></tr>`;
+ const r1=[rep,...Array.from({length:15},(_,i)=>day(ds(i+1)))],r2=[...Array.from({length:nd-15},(_,i)=>day(ds(i+16))),inv];while(r2.length<16)r2.push(blank);
+ $('#rapc').innerHTML=`<style>@page{size:A4 landscape}.sheet{page-break-after:always}.sheet table{font-size:11px;width:100%}.sheet td,.sheet th{padding:3px 4px;border:1px solid #333}</style>
+<div class="sheet"><h2 style="text-align:center">FICHE DE STOCK</h2><div style="display:flex;justify-content:space-between;margin-bottom:8px"><div>ETABLISSEMENT SANITAIRE : <b>${E(C.nom)}</b><br>ARTICLE : <b>${E(p0.nom)}</b><br>DOSAGE : <b>${E(p0.dosage)}</b><br>PRESENTATION : <b>${E(p0.pres)}</b><br>CONDITIONNEMENT : <b>${E(p0.cond)}</b></div><div>DISTRICT SANITAIRE : <b>${E(C.district||'')}</b><br>CODE DU PRODUIT : <b>${E(p0.code)}</b><br>PCU…01 MOIS : ………………………….<br>MIN…02 MOIS : ………………………….<br>MAX…04 MOIS : ………………………….</div></div><div class="wrap"><table>${head}${r1.join('')}</table></div></div>
+<div class="sheet"><div class="wrap"><table>${head}${r2.join('')}</table></div></div>`}
+function setVC(v){DB.vc=v;save();go(view,1)}
 /* ====== MODULE CMU ====== */
 let cmuP='dash',cmuR='mensuel';
 const isCmu=()=>!!ME&&ME.fonction=='Agent CMU',cmuGo=p=>{cmuP=p;go('cmu')},fd=d=>String(d||'').split('-').reverse().join('/');
@@ -246,7 +326,7 @@ function cmuSave(){const g=i=>$('#'+i).value.trim(),d={date:g('m_date')},err=m=>
  if(d.benef>d.avec)return err("Ayant bénéficié ne peut pas dépasser Avec carte CMU.");
  d.sans=d.recu-d.avec;d.sansb=d.avec-d.benef;
  if(editing){const r=DB.records.find(r=>r.id==editing);r.d=d;r.dirty=Date.now()}
- else DB.records.push({id:nid(),mod:'cmu',centre:ME.centre,uid:ME.id,ts:Date.now(),d,tr:'',dirty:Date.now()});
+ else DB.records.push({id:nid(),mod:'cmu',centre:VC(),uid:ME.id,ts:Date.now(),d,tr:'',dirty:Date.now()});
  save();editing=null;stat();cmu('reg')}
 function cmu(p){cmuP=p;cur='cmu';const R=mine('cmu'),sm=k=>R.reduce((a,r)=>a+(+r.d[k]||0),0),m=$('#main');
  const tabs=`<div class="noprint">${[['dash','Tableau de bord'],['form','Enregistrer'],['reg','Voir le registre'],['rap','Rapport']].map(([k,t])=>`<button class="btn ${p==k?'':'gr'}" onclick="editing=null;cmu('${k}')">${t}</button>`).join('')}</div>`;
@@ -255,7 +335,7 @@ function cmu(p){cmuP=p;cur='cmu';const R=mine('cmu'),sm=k=>R.reduce((a,r)=>a+(+r
  else if(p=='form'){const v=editing?DB.records.find(r=>r.id==editing).d:{},n=(id,l,x)=>`<div><label>${l}</label><input id="${id}" inputmode="numeric" value="${E(x??'')}" oninput="cmuNum(this)"></div>`;
   m.innerHTML=tabs+`<h2>Enregistrer</h2><div class="f"><div><label>Date</label><input type="date" id="m_date" min="${yr()}-01-01" max="${yr()}-12-31" value="${v.date||today()}"></div>${n('m_recu','Patient reçu',v.recu)}${n('m_avec','Avec carte CMU',v.avec)}${n('m_aj','Carte à jour',v.aj)}${n('m_benef','Ayant bénéficié',v.benef)}</div><button class="btn gr" onclick="cmuSave()">${editing?'Mettre à jour':'Enregistrer'}</button><div id="le" style="color:#c93a2a"></div>`}
  else if(p=='reg'){const rs=[...R].sort((a,b)=>b.d.date.localeCompare(a.d.date)||b.ts-a.ts);
-  m.innerHTML=tabs+`<h2>Registre CMU</h2><div class="wrap"><table><tr><th>Date</th><th>Patient reçu</th><th>Avec carte CMU</th><th>Sans carte CMU</th><th>Carte à jour</th><th>Carte non à jour</th><th>Ayant bénéficié</th><th>Sans bénéficié</th><th>Taux CMU</th><th>Taux bénéficiant</th><th>Actions</th></tr>${rs.map(r=>{const d=r.d;return`<tr><td>${fd(d.date)}</td><td>${d.recu}</td><td>${d.avec}</td><td>${d.sans}</td><td>${d.aj??'—'}</td><td>${d.sansb}</td><td>${d.benef}</td><td>${d.sansb}</td><td>${pc(d.avec,d.recu)}</td><td>${pc(d.benef,d.avec)}</td><td>${!locked(r)&&r.uid==ME.id?`<button class="btn sm gr" onclick="editing='${r.id}';cmu('form')">✎</button><button class="btn sm rd" onclick="delRec('${r.id}')">🗑</button>`:locked(r)?(ME.role=='super'?`<button class="btn sm" onclick="unlock('${r.id}')">🔓</button>`:'🔒'):''}</td></tr>`}).join('')}</table></div>`}
+  m.innerHTML=tabs+`<h2>Registre CMU</h2><div class="wrap"><table><tr><th>Date</th><th>Patient reçu</th><th>Avec carte CMU</th><th>Sans carte CMU</th><th>Carte à jour</th><th>Carte non à jour</th><th>Ayant bénéficié</th><th>Sans bénéficié</th><th>Taux CMU</th><th>Taux bénéficiant</th><th>Actions</th></tr>${rs.map(r=>{const d=r.d;return`<tr><td>${fd(d.date)}</td><td>${d.recu}</td><td>${d.avec}</td><td>${d.sans}</td><td>${d.aj??'—'}</td><td>${d.sansb}</td><td>${d.benef}</td><td>${d.sansb}</td><td>${pc(d.avec,d.recu)}</td><td>${pc(d.benef,d.avec)}</td><td>${canEdit(r)?`<button class="btn sm gr" onclick="editing='${r.id}';cmu('form')">✎</button><button class="btn sm rd" onclick="delRec('${r.id}')">🗑</button>`:locked(r)?(canUnlock()?`<button class="btn sm" onclick="unlock('${r.id}')">🔓</button>`:'🔒'):''}</td></tr>`}).join('')}</table></div>`}
  else{const e=new Date(),k=cmuR,b=k=='trimestriel'?2:5,s0=new Date(e.getFullYear(),e.getMonth()-b,1),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const fl=k=='mensuel'?`<div><label>Mois</label><input type="month" id="rp_m" min="${yr()}-01" max="${yr()}-12" value="${iso(e).slice(0,7)}"></div>`:k=='annuel'?`<div><label>Année</label><input type="number" id="rp_y" min="2000" max="2100" value="${yr()}"></div>`:`<div><label>Début</label><input type="date" id="rp_s" value="${iso(s0)}"></div><div><label>Fin</label><input type="date" id="rp_e" value="${iso(e)}"></div>`;
   m.innerHTML=tabs+`<div class="noprint"><h2>Rapport CMU</h2>${['mensuel','trimestriel','semestriel','annuel'].map(x=>`<button class="btn ${k==x?'':'gr'}" onclick="cmuR='${x}';cmu('rap')">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}<div class="f" style="margin-top:6px">${fl}</div><button class="btn" onclick="cmuRap()">Générer</button><button class="btn gr" onclick="print()">Imprimer / PDF</button></div><div id="rapc"></div>`;cmuRap()}}
@@ -264,7 +344,7 @@ function cmuRap(){const g=i=>$('#'+i)?$('#'+i).value:'',k=cmuR;let s,e,lab;
  else if(k=='annuel'){const y=g('rp_y');s=y+'-01-01';e=y+'-12-31';lab='Année '+y}
  else{s=g('rp_s');e=g('rp_e');lab='Du '+fd(s)+' au '+fd(e)}
  if(!s||!e||s.length<10)return $('#rapc').innerHTML='<p>Veuillez choisir la période.</p>';
- const R=mine('cmu').filter(r=>r.d.date>=s&&r.d.date<=e).sort((a,b)=>a.d.date.localeCompare(b.d.date)),sm=x=>R.reduce((a,r)=>a+(+r.d[x]||0),0),C=cen(ME.centre),t=sm('recu'),a=sm('avec'),bn=sm('benef');
+ const R=mine('cmu').filter(r=>r.d.date>=s&&r.d.date<=e).sort((a,b)=>a.d.date.localeCompare(b.d.date)),sm=x=>R.reduce((a,r)=>a+(+r.d[x]||0),0),C=cen(VC()),t=sm('recu'),a=sm('avec'),bn=sm('benef');
  $('#rapc').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><img src="icon-192.png" alt="SGDS" height="70"><div style="text-align:center"><h2 style="margin:0">RAPPORT CMU ${k.toUpperCase()}</h2><b>${lab}</b></div><img src="icon-ci.png" alt="" height="70"></div>
 <p>Établissement : <b>${E(C.nom)}</b> – Code : <b>${E(C.code)}</b> – District : <b>${E(C.district||'')}</b> – Région : <b>${E(C.region||'')}</b><br>Établi par : ${E(ME.nom+' '+ME.prenoms)}</p>
 <div class="wrap"><table><tr><th>Date</th><th>Patient reçu</th><th>Avec carte CMU</th><th>Sans carte CMU</th><th>Carte à jour</th><th>Carte non à jour</th><th>Ayant bénéficié</th><th>Sans bénéficié</th><th>Taux couverture</th><th>Taux bénéficiant</th></tr>${R.map(r=>{const d=r.d;return`<tr><td>${fd(d.date)}</td><td>${d.recu}</td><td>${d.avec}</td><td>${d.sans}</td><td>${d.aj??'—'}</td><td>${d.sansb}</td><td>${d.benef}</td><td>${d.sansb}</td><td>${pc(d.avec,d.recu)}</td><td>${pc(d.benef,d.avec)}</td></tr>`}).join('')||'<tr><td colspan="10">Aucune donnée sur cette période.</td></tr>'}<tr style="font-weight:700"><td>TOTAL</td><td>${t}</td><td>${a}</td><td>${sm('sans')}</td><td>${sm('aj')}</td><td>${sm('sansb')}</td><td>${bn}</td><td>${sm('sansb')}</td><td>${pc(a,t)}</td><td>${pc(bn,a)}</td></tr></table></div>`}
