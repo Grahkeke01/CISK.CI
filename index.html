@@ -123,7 +123,7 @@ function login(){ME=null;$('#app').innerHTML=`<div class="bar"><div></div><div c
 <button class="btn big" onclick="doLogin()">Se connecter</button>
 <a href="#" onclick="alert('Contactez l\'Administrateur pour réinitialiser votre mot de passe.');return false">Mot de passe oublié ?</a>
 <div id="le" style="color:#c93a2a;margin-top:8px"></div></div></div>
-<div class="foot">@ Version 2027 SGDS  Assistance : +2250703255195</div>`}
+<div class="foot">@ SGDS</div>`}
 async function doLogin(){const un=lu.value.trim().toLowerCase(),pw=lp.value,h=await hash(un+':'+pw),A=DB.auth||(DB.auth={}),err=m=>$('#le').textContent=m;
  if(sb&&navigator.onLine){
   const{data,error}=await sb.auth.signInWithPassword({email:EM(un),password:pw});
