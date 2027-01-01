@@ -1,0 +1,9 @@
+# Netlify : pas de fonctions serveur, pas de build. Les en-têtes de sécurité sont dans le fichier _headers.
+[build]
+  publish = "."
+# Redirige tout http vers https (en plus de l'option « Force HTTPS » de Netlify)
+[[redirects]]
+  from = "http://*"
+  to = "https://:splat"
+  status = 301
+  force = true

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-elem 'self'; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYSTEME DE GESTION DE DONNEES SANITAIRES</title>
+<meta name="description" content="SGDS est une solution dédiée à la génération et à la centralisation des rapports du Système d'Information de Gestion (SIG) sanitaire. Elle permet aux structures de santté de collecter, cencolider et transmettre leurs indicateurs périodiques de manière simple, rapide.>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1e5e2f">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SGDS">
+<style>
+:root{--g:#1e5e2f;--l:#e6f5e1;--b:#1769c9;--o:#e08a00}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#1d2b20;background:#fff}
+.bar{background:var(--g);color:#fff;display:grid;grid-template-columns:20% 40% 40%;align-items:center;padding:6px 10px;position:sticky;top:0;z-index:5}
+.bar .t{font-weight:700;text-align:center;font-size:clamp(.7rem,2vw,1.1rem)}
+.bar .u{text-align:right;font-size:clamp(.7rem,1.8vw,.95rem)}.bar .u small{display:block;opacity:.85;font-size:.8em}
+.ham{background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+.band{height:40px;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #dde}
+.pill{font-weight:600}.on{color:#1a9b3c}.off{color:var(--o)}
+.drawer{position:fixed;top:0;left:-290px;width:280px;height:100%;background:#fff;box-shadow:2px 0 12px #0004;transition:left .25s;z-index:9;padding-top:50px}
+.drawer.open{left:0}.drawer a{display:block;padding:14px 20px;border-bottom:1px solid #eee;cursor:pointer}.drawer a:hover{background:var(--l)}
+main{padding:14px;max-width:1300px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;min-height:calc(100vh - 140px)}
+.tile{background:var(--g);color:#fff;border:0;border-radius:10px;font-size:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;cursor:pointer}
+.tile span{font-size:2.2rem}.tile:hover{filter:brightness(1.2)}
+label{display:block;font-weight:600;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #9bb;border-radius:6px;font-size:1rem}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 14px}
+.btn{background:var(--b);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:1rem;cursor:pointer;margin:8px 6px 8px 0}
+.btn.big{width:100%;padding:14px}.btn.gr{background:#2e9b4a}.btn.rd{background:#c93a2a}.btn.sm{padding:4px 9px;margin:0 2px;font-size:.85rem}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem;margin:8px 0 16px}
+th,td{border:1px solid #888;padding:4px 6px;text-align:center}th{background:var(--l)}td.l{text-align:left}
+.login{min-height:calc(100vh - 52px);display:flex;align-items:center;justify-content:center;background:#d8f0d0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Ctext x='10' y='50' font-size='38' opacity='.35'%3E%F0%9F%A9%BA%3C/text%3E%3Ctext x='120' y='110' font-size='38' opacity='.35'%3E%F0%9F%92%89%3C/text%3E%3Ctext x='20' y='180' font-size='38' opacity='.35'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3Ctext x='140' y='200' font-size='38' opacity='.35'%3E%F0%9F%8F%A5%3C/text%3E%3C/svg%3E")}
+.card{background:#fff;border-radius:12px;padding:26px;width:min(420px,94vw);box-shadow:0 4px 24px #0003}
+.foot{text-align:center;font-size:.8rem;padding:10px;color:#555}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:20}.modal>div{background:#fff;padding:20px;border-radius:10px;width:min(520px,94vw);white-space:pre-wrap}
+.cover{background:#cfe86a;padding:30px;min-height:900px;text-align:center;page-break-after:always}
+.cover .lg{display:flex;justify-content:space-between;font-weight:700}.cover h1{margin:140px 0 40px}.cover p{font-size:1.1rem}
+.pg{page-break-before:always}
+.ms{border:1px solid #bbb;border-radius:6px;padding:6px;background:#fff}.ms summary{cursor:pointer}.ck{display:flex!important;gap:6px;font-weight:400;padding:4px 0}.ck input{width:auto}
+.dms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.dm{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#6b7f6e;color:#fff;aspect-ratio:1.3/1;display:flex;align-items:center;justify-content:center;text-align:center}.dm.b{background:#1e5e2f;cursor:pointer}.dm span{font-size:1.4rem;display:block}.dm small{display:block;font-size:.75rem}.dm b{font-size:1.1rem}.sg{padding:8px;border:1px solid #ccc;background:#fff;cursor:pointer}.sg:hover{background:#e8f5e9}
+@media print{.bar,.band,.drawer,.noprint{display:none!important}main{padding:0;max-width:none}@page{size:A4;margin:10mm}}
+</style><script src="config.js"></script><script src="supabase.js"></script></head><body><div id="app"></div>
+<script src="app.js"></script></body></html>
