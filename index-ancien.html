@@ -406,7 +406,7 @@ function sig(s,e,cid){const C=cen(cid),R=DB.records.filter(r=>!r.deleted&&r.cent
 <p><b>Suivi de la mère et de l’enfant né de mère séropositive au VIH</b></p>${T(["Information","Effectif"],MERE.map(o=>[o,n('acc',r=>has(r.d.mere,o))]))}
 <p><b>Dépistage du VIH chez les enfants nés de mère séropositive au VIH</b></p>${T(["Information","Effectif"],DENF.map(o=>[o,n('acc',r=>has(r.d.depenf,o))]))}`;
  return`<div class="cover"><div class="lg"><img src="icon-192.png" alt="SGDS" height="80"><span><img src="icon-ci.png" alt="" height="80"></span></div><h1>RAPPORT MENSUEL</h1>
-<p>Rapport de la période : <b>${per}</b></p><p>Etablissement sanitaire : <b>${E(C.nom)}</b></p><p>Code de l’établissement : <b>${E(C.code)}</b></p><p>District sanitaire : <b>${E(C.district||'NASSIAN')}</b></p><p>Région sanitaire : <b>${E(C.region||'BOUNKANI')}</b></p>
+<p>Rapport de la période : <b>${E(per)}</b></p><p>Etablissement sanitaire : <b>${E(C.nom)}</b></p><p>Code de l’établissement : <b>${E(C.code)}</b></p><p>District sanitaire : <b>${E(C.district||'NASSIAN')}</b></p><p>Région sanitaire : <b>${E(C.region||'BOUNKANI')}</b></p>
 <p>Population desservie : <b>${E(C.pop)}</b></p><p>Établi par : ${E(ME.nom+' '+ME.prenoms)}</p></div>
 <h3>I. ACTIVITE – 1. Consultation et soins – a. Soins curatifs</h3>
 ${T(H7,[row("Nombre de consultant",'curatif',d=>d.visite=='Consultant',B7),row("Nombre de consultation",'curatif',d=>['Consultant','Soins','Contrôle'].includes(d.visite),B7),row("Nombre de MO",'curatif',d=>d.issue=='MO',B7),row("Nombre de cas référé",'curatif',d=>d.issue=='Référé',B7),row("Nombre de décès",'curatif',d=>d.issue=='décédé',B7)])}
